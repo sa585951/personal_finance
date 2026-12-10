@@ -30,6 +30,11 @@
           <option :value="1">結帳次月</option>
         </select>
       </label>
+      <small>
+        「結帳當月」：繳款日和結帳日在同一個月，例如每月 5 日結帳、25 日繳款。
+        「結帳次月」：繳款日在結帳日的下一個月，例如每月 25 日結帳、下月 10 日繳款。
+        繳款日的數字比結帳日小時，通常是次月。
+      </small>
       <small>若該月沒有設定的日期，會以當月最後一天計算。規則推算的日期僅供提醒，請以銀行帳單為準。</small>
 
       <label v-if="allowOverride && nextDueClosingDate">
@@ -106,7 +111,8 @@ export default {
   padding: 8px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: white;
+  color: var(--text-color);
+  background: var(--card-bg);
 }
 .billing-fields small { font-weight: 400; line-height: 1.5; color: var(--light-text-color); }
 </style>
